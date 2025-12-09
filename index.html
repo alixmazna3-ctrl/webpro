@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB PRO | تصميم مواقع ويب احترافية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --light: #ccd6f6;
+            --text: #8892b0;
+            --success: #64ffda;
+            --danger: #ff6b6b;
+            --warning: #ffd166;
+            --blue: #0a74da;
+            --navy: #0a192f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* تأثيرات خلفية متحركة */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--blue), transparent);
+            animation: float 20s infinite linear;
+        }
+        
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+            background: radial-gradient(circle, var(--accent), transparent);
+        }
+        
+        .circle-3 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 2px;
+        }
+        
+        /* الترويسة - القائمة العلوية المتحركة */
+        header {
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(10, 25, 47, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-left: 15px;
+            color: var(--accent);
+            animation: pulse-logo 3s infinite alternate;
+        }
+        
+        @keyframes pulse-logo {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+            }
+            100% {
+                transform: scale(1.1);
+                text-shadow: 0 0 20px rgba(100, 255, 218, 0.8);
+            }
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+        
+        .logo .brand {
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            position: relative;
+        }
+        
+        .logo .brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            border-radius: 1px;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            color: var(--light);
+        }
+        
+        /* القائمة العلوية */
+        nav.desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        nav.desktop-nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav.desktop-nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        
+        nav.desktop-nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav.desktop-nav a:hover::before {
+            width: 100%;
+        }
+        
+        /* زر القائمة الجانبية للهواتف */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1100;
+            transition: transform 0.3s;
+        }
+        
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+        }
+        
+        /* القائمة الجانبية */
+        .side-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: rgba(17, 34, 64, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1200;
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 100px 30px 30px;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            border-left: 2px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .side-nav.active {
+            right: 0;
+        }
+        
+        .side-nav ul {
+            list-style: none;
+        }
+        
+        .side-nav li {
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.4s;
+        }
+        
+        .side-nav.active li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .side-nav li:nth-child(1) { transition-delay: 0.1s; }
+        .side-nav li:nth-child(2) { transition-delay: 0.2s; }
+        .side-nav li:nth-child(3) { transition-delay: 0.3s; }
+        .side-nav li:nth-child(4) { transition-delay: 0.4s; }
+        .side-nav li:nth-child(5) { transition-delay: 0.5s; }
+        .side-nav li:nth-child(6) { transition-delay: 0.6s; }
+        .side-nav li:nth-child(7) { transition-delay: 0.7s; }
+        
+        .side-nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .side-nav a:hover {
+            color: var(--accent);
+            background: rgba(100, 255, 218, 0.1);
+            border-left: 3px solid var(--accent);
+            transform: translateX(10px);
+        }
+        
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .close-menu:hover {
+            transform: rotate(90deg);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(10, 116, 218, 0.1), transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(100, 255, 218, 0.05), transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 30px;
+            color: var(--light);
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h2 .highlight {
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h2 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            border-radius: 1.5px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .discount-badge {
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            color: var(--navy);
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.6rem;
+            animation: pulse 2s infinite, slideIn 1s ease 0.6s both;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(10, 116, 218, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .discount-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* قسم ما أقدمه - الخدمات المقدمة */
+        .services-offered {
+            background: rgba(17, 34, 64, 0.3);
+            border-radius: 20px;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .services-offered::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(10, 116, 218, 0.05), transparent);
+            z-index: -1;
+        }
+        
+        .services-grid-offered {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .service-offered-card {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.7), rgba(10, 25, 47, 0.7));
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-offered-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .service-offered-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .service-offered-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-offered-icon {
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            color: var(--navy);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-offered-card:hover .service-offered-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(10, 116, 218, 0.5);
+        }
+        
+        .service-offered-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent), var(--blue), var(--accent));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .service-offered-card:hover .service-offered-icon::after {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        .service-offered-card h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .service-offered-card p {
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* قسم الباقات والاسعار */
+        .pricing-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(10, 116, 218, 0.05), transparent 50%);
+            z-index: -1;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.7), rgba(10, 25, 47, 0.7));
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-header {
+            background: linear-gradient(135deg, rgba(10, 116, 218, 0.2), rgba(100, 255, 218, 0.1));
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            animation: shine 6s infinite;
+        }
+        
+        .service-header h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .delivery-time {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 1rem;
+            color: var(--accent);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            z-index: 1;
+        }
+        
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .price-before {
+            font-size: 1.8rem;
+            color: var(--danger);
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+        
+        .price-after {
+            font-size: 3rem;
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+            font-weight: bold;
+        }
+        
+        .price-save {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 10px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .service-features {
+            padding: 30px;
+            list-style-type: none;
+        }
+        
+        .service-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .service-features li:hover {
+            transform: translateX(10px);
+        }
+        
+        .service-features li i {
+            color: var(--accent);
+            margin-left: 15px;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        
+        .service-features li:hover i {
+            transform: scale(1.2);
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* قسم طرق الدفع */
+        .payment-methods {
+            background: rgba(17, 34, 64, 0.5);
+            padding: 80px 0;
+            border-radius: 20px;
+            margin-top: 50px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-methods::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(10, 116, 218, 0.05), transparent);
+            z-index: -1;
+        }
+        
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .payment-card {
+            background: rgba(10, 25, 47, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .payment-card:hover::before {
+            opacity: 1;
+        }
+        
+        .payment-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .payment-icon i {
+            color: var(--accent);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .payment-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(100, 255, 218, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .payment-card h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .payment-card p {
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+        
+        /* قسم التواصل */
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .contact-option {
+            background: linear-gradient(145deg, rgba(17, 34, 64, 0.7), rgba(10, 25, 47, 0.7));
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 350px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .contact-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-option:hover::before {
+            opacity: 1;
+        }
+        
+        .contact-icon {
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            color: var(--navy);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-option:hover .contact-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(10, 116, 218, 0.5);
+        }
+        
+        .contact-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent), var(--blue), var(--accent));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .contact-option:hover .contact-icon::after {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .telegram-icon {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+        
+        .email-icon {
+            background: linear-gradient(135deg, #ea4335, #d33426);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            color: var(--navy);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 25px;
+            font-weight: bold;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(10, 116, 218, 0.4);
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .contact-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .phone-number {
+            direction: ltr;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            font-weight: bold;
+            color: var(--light);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        /* التذييل */
+        footer {
+            background: linear-gradient(to bottom, rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 1));
+            color: var(--text);
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+        }
+        
+        footer .logo {
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0 40px;
+        }
+        
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            transition: width 0.3s;
+            border-radius: 1px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            background: rgba(100, 255, 218, 0.1);
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            color: var(--text);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 1100px) {
+            nav.desktop-nav {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .discount-badge {
+                font-size: 1.3rem;
+                padding: 15px 30px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .service-card, .service-offered-card {
+                width: 100%;
+            }
+            
+            .services-grid-offered, .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-option {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* زر الانتقال للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            color: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(10, 116, 218, 0.3);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(10, 116, 218, 0.5);
+        }
+        
+        /* تأثيرات النص المتحركة */
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--accent);
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent) }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات خلفية متحركة -->
+    <div class="bg-animation">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+    </div>
+    
+    <!-- الترويسة -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <div>
+                        <h1 class="brand">WEB PRO</h1>
+                        <p class="tagline">تصميم مواقع ويب احترافية يدوية 100%</p>
+                    </div>
+                </div>
+                
+                <!-- القائمة العلوية للشاشات الكبيرة -->
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#what-i-offer">ما أقدمه</a></li>
+                        <li><a href="#pricing">الأسعار</a></li>
+                        <li><a href="#payment">طرق الدفع</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- زر القائمة الجانبية للهواتف -->
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- القائمة الجانبية للهواتف -->
+    <div class="side-nav" id="sideNav">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#what-i-offer">ما أقدمه</a></li>
+            <li><a href="#pricing">الأسعار</a></li>
+            <li><a href="#payment">طرق الدفع</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </div>
+
+    <!-- زر الانتقال للأعلى -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>تصميم مواقع ويب <span class="highlight typing-text">احترافية بأسعار استثنائية</span></h2>
+            <p>نقدم لكم حلول ويب متكاملة تناسب احتياجات أعمالكم، بتصاميم عصرية وشفرة نظيفة وسريعة</p>
+            <div class="discount-badge">عروض خاصة لفترة محدودة!</div>
+            <p>جميع المواقع مصممة يدوياً 100% بدون استخدام أي قوالب جاهزة</p>
+        </div>
+    </section>
+
+    <!-- قسم ما أقدمه - الخدمات المقدمة -->
+    <section class="services-offered" id="what-i-offer">
+        <div class="container">
+            <h2 class="section-title">ما أقدمه - الخدمات المقدمة</h2>
+            <div class="services-grid-offered">
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تصميم مواقع ويب كاملة</h3>
+                    <p>أقوم بتصميم وتطوير مواقع ويب كاملة ومتجاوبة تعمل على جميع الأجهزة، بدءاً من التصميم وحتى التنفيذ والتسليم.</p>
+                </div>
+                
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تصميم متجاوب</h3>
+                    <p>جميع المواقع التي أصممها تكون متجاوبة بالكامل مع جميع أحجام الشاشات، من الهواتف الذكية إلى أجهزة الكمبيوتر المكتبية.</p>
+                </div>
+                
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>مواقع سريعة التحميل</h3>
+                    <p>أركز على تحسين سرعة تحميل المواقع لضمان تجربة مستخدم ممتازة وتحسين ترتيب الموقع في محركات البحث.</p>
+                </div>
+                
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>تحسين محركات البحث SEO</h3>
+                    <p>أضمن تطبيق أفضل ممارسات SEO لتحسين ظهور موقعك في نتائج البحث وجذب المزيد من الزوار.</p>
+                </div>
+                
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>حماية وأمان المواقع</h3>
+                    <p>أضمن حماية موقعك من الثغرات الأمنية الشائعة وتطبيق أفضل ممارسات الأمان الإلكتروني.</p>
+                </div>
+                
+                <div class="service-offered-card">
+                    <div class="service-offered-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم فني وتعديلات</h3>
+                    <p>أقدم دعم فني مجاني لمدة 3 أيام بعد التسليم، مع إمكانية إجراء أي تعديلات خلال هذه الفترة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الباقات والاسعار -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">باقات الأسعار بعد الخصم</h2>
+            <div class="services-grid">
+                <!-- باقة موقع التعريف -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="delivery-time">تسليم خلال 1 يوم</div>
+                        <h3>موقع تعريف</h3>
+                        <p>مثالي للعرض الشخصي أو المهني</p>
+                    </div>
+                    <div class="price-container">
+                        <div class="price-before">200$</div>
+                        <div class="price-after">39$</div>
+                        <div class="price-save">وفر 161$</div>
+                    </div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> تصميم متجاوب مع جميع الأجهزة</li>
+                        <li><i class="fas fa-check"></i> 5 صفحات رئيسية (الرئيسية، من نحن، الخدمات، الأعمال، اتصل بنا)</li>
+                        <li><i class="fas fa-check"></i> تكامل مع وسائل التواصل الاجتماعي</li>
+                        <li><i class="fas fa-check"></i> نموذج تواصل مباشر</li>
+                        <li><i class="fas fa-check"></i> تحسين لمحركات البحث (SEO أساسي)</li>
+                        <li><i class="fas fa-check"></i> شهادة SSL لأمان الموقع</li>
+                    </ul>
+                </div>
+                
+                <!-- باقة الموقع التجاري -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="delivery-time">تسليم خلال 3 أيام</div>
+                        <h3>موقع تجاري</h3>
+                        <p>للمؤسسات والشركات الناشئة</p>
+                    </div>
+                    <div class="price-container">
+                        <div class="price-before">400$</div>
+                        <div class="price-after">99$</div>
+                        <div class="price-save">وفر 301$</div>
+                    </div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> كل مميزات موقع التعريف</li>
+                        <li><i class="fas fa-check"></i> نظام إدارة محتوى مبسط</li>
+                        <li><i class="fas fa-check"></i> 10 صفحات على الأقل</li>
+                        <li><i class="fas fa-check"></i> تكامل مع خرائط جوجل</li>
+                        <li><i class="fas fa-check"></i> قسم المدونة أو الأخبار</li>
+                        <li><i class="fas fa-check"></i> لوحة تحكم لإدارة المحتوى</li>
+                        <li><i class="fas fa-check"></i> إحصائيات زوار الموقع</li>
+                    </ul>
+                </div>
+                
+                <!-- باقة المتجر الإلكتروني -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="delivery-time">تسليم خلال 5 أيام</div>
+                        <h3>متجر إلكتروني</h3>
+                        <p>لبيع المنتجات عبر الإنترنت</p>
+                    </div>
+                    <div class="price-container">
+                        <div class="price-before">2500$</div>
+                        <div class="price-after">999$</div>
+                        <div class="price-save">وفر 1001$</div>
+                    </div>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> كل مميزات الموقع التجاري</li>
+                        <li><i class="fas fa-check"></i> نظام سلة تسوق متكامل</li>
+                        <li><i class="fas fa-check"></i> بوابة دفع إلكتروني آمنة</li>
+                        <li><i class="fas fa-check"></i> نظام إدارة المنتجات والطلبات</li>
+                        <li><i class="fas fa-check"></i> شهادات أمان SSL متقدمة</li>
+                        <li><i class="fas fa-check"></i> تكامل مع خدمات الشحن</li>
+                        <li><i class="fas fa-check"></i> تقارير مبيعات ومخزون</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم طرق الدفع -->
+    <section class="payment-methods" id="payment">
+        <div class="container">
+            <h2 class="section-title">طرق الدفع المتاحة</h2>
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>العملات الرقمية</h3>
+                    <p>نقبل الدفع بالعملات الرقمية مثل Bitcoin, Ethereum, USDT وغيرها من العملات المشفرة</p>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>شام كاش</h3>
+                    <p>الدفع عبر محفظة شام كاش الإلكترونية بشكل آمن وسريع</p>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>سريتل كاش</h3>
+                    <p>الدفع الإلكتروني عبر تطبيق سريتل كاش بكل سهولة وأمان</p>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>مكاتب الحوالات</h3>
+                    <p>الدفع عبر مكاتب الحوالات المالية مثل ويسترن يونيون، موني جرام وغيرها</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا الآن</h2>
+            <p>اختر طريقة التواصل التي تناسبك واحصل على استشارة مجانية لمشروعك</p>
+            
+            <div class="contact-options">
+                <div class="contact-option">
+                    <div class="contact-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>راسلنا على واتساب</h3>
+                    <p class="phone-number">098109539</p>
+                    <p>تواصل معنا مباشرة على واتساب للرد الفوري على استفساراتك</p>
+                    <a href="https://wa.me/96398109539" class="contact-btn whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> محادثة على واتساب
+                    </a>
+                </div>
+                
+                <div class="contact-option">
+                    <div class="contact-icon telegram-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>راسلنا على تليجرام</h3>
+                    <p>WEB PRO Design</p>
+                    <p>يمكنك مراسلتنا على تليجرام للمحادثة المباشرة</p>
+                    <a href="https://t.me/" class="contact-btn telegram-btn" target="_blank">
+                        <i class="fab fa-telegram"></i> محادثة على تليجرام
+                    </a>
+                </div>
+                
+                <div class="contact-option">
+                    <div class="contact-icon email-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>ارسل لنا بريد إلكتروني</h3>
+                    <p>alixmazna3@gmail.com</p>
+                    <p>أرسل تفاصيل مشروعك وسنرد عليك في أقرب وقت ممكن</p>
+                    <a href="mailto:alixmazna3@gmail.com?subject=طلب تصميم موقع ويب&body=مرحباً، أود الاستفسار عن تصميم موقع ويب" class="contact-btn email-btn">
+                        <i class="fas fa-envelope"></i> إرسال بريد إلكتروني
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1 class="brand">WEB PRO</h1>
+            </div>
+            <p>تصميم مواقع ويب احترافية يدوية 100% بدون قوالب جاهزة</p>
+            <div class="footer-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#what-i-offer">ما أقدمه</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#payment">طرق الدفع</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; <span id="currentYear"></span> WEB PRO</p>
+                <p>هذا الموقع مصمم يدوياً بأكواد نظيفة دون استخدام أي قوالب جاهزة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تحديث السنة الحالية في التذييل
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // التحكم في القائمة الجانبية
+        const menuToggle = document.getElementById('menuToggle');
+        const sideNav = document.getElementById('sideNav');
+        const closeMenu = document.getElementById('closeMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            sideNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            sideNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.side-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                sideNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // التحكم في الهيدر عند التمرير
+        const header = document.getElementById('mainHeader');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            
+            // إضافة/إزالة كلاس scrolled للهيدر
+            if (scrollPosition > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // التحكم في ظهور زر الانتقال للأعلى
+            if (scrollPosition > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        // الانتقال للأعلى عند النقر على الزر
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // تنعيم التمرير للروابط الداخلية
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // تفعيل التأثيرات عند التحميل
+        window.addEventListener('load', () => {
+            // رسالة ترحيبية
+            setTimeout(() => {
+                if (sessionStorage.getItem('welcomeShown') !== 'true') {
+                    alert("مرحباً بك في WEB PRO! استفد من عروضنا المميزة لفترة محدودة.");
+                    sessionStorage.setItem('welcomeShown', 'true');
+                }
+            }, 1000);
+            
+            // تأثير الكتابة للنص
+            const typingText = document.querySelector('.typing-text');
+            setTimeout(() => {
+                typingText.style.animation = 'none';
+                setTimeout(() => {
+                    typingText.style.animation = 'typing 3.5s steps(40, end), blink 0.75s step-end infinite';
+                }, 100);
+            }, 3500);
+        });
+    </script>
+</body>
+</html>
